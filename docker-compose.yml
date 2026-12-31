@@ -1,0 +1,3 @@
+# Root Docker Compose configuration for NextGen Commerce Ecosystem
+# Services (Postgres, Redis, RabbitMQ, OpenSearch, Backend, Reverse Proxy) will be defined here.
+services: {}

@@ -1,0 +1,18 @@
+-- PostgreSQL Row-Level Security (RLS) reference & bootstrap script
+-- Note: Django migration tenants/migrations/0002_rls_policies.py applies these policies
+-- after tables are created. This file documents the exact RLS contract.
+
+-- Example policy pattern applied to tenant-scoped tables:
+-- ALTER TABLE <table_name> ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE <table_name> FORCE ROW LEVEL SECURITY;
+-- CREATE POLICY tenant_isolation_policy ON <table_name>
+--     USING (
+--         current_setting('app.current_tenant_id', true) IS NULL
+--         OR current_setting('app.current_tenant_id', true) = ''
+--         OR tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid
+--     )
+--     WITH CHECK (
+--         current_setting('app.current_tenant_id', true) IS NULL
+--         OR current_setting('app.current_tenant_id', true) = ''
+--         OR tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid
+--     );
